@@ -1,0 +1,139 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Clean, warm green-aligned palette */
+    --background: 0 0% 100%;             /* white */
+    --foreground: 0 0% 23%;              /* charcoal #3A3A3A */
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 23%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 23%;
+
+    --primary: 122 39% 49%;              /* logo green ~#4CAF50 */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 120 40% 95%;            /* soft green tint */
+    --secondary-foreground: 0 0% 23%;
+
+    --muted: 0 0% 97%;                   /* light grey #F8F8F8 */
+    --muted-foreground: 0 0% 40%;
+
+    --accent: 122 45% 94%;               /* soft mint accent */
+    --accent-foreground: 0 0% 23%;
+
+    --destructive: 0 70% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 90%;
+    --input: 0 0% 92%;
+    --ring: 122 39% 49%;
+
+    --radius: 1.25rem;
+
+    /* Brand surfaces */
+    --beige: 0 0% 97%;                   /* light grey */
+    --lavender: 122 45% 92%;             /* soft green */
+    --softblue: 120 30% 95%;             /* very soft mint */
+    --peach: 122 35% 88%;                /* mid mint */
+    --charcoal: 0 0% 23%;
+    --green-deep: 122 45% 35%;
+
+    /* Gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(122 45% 95%) 0%, hsl(0 0% 100%) 50%, hsl(120 30% 94%) 100%);
+    --gradient-soft: linear-gradient(160deg, hsl(122 45% 94%) 0%, hsl(0 0% 98%) 100%);
+    --gradient-primary: linear-gradient(135deg, hsl(122 39% 49%) 0%, hsl(122 45% 40%) 100%);
+
+    /* Shadows */
+    --shadow-soft: 0 10px 40px -15px hsl(122 39% 49% / 0.25);
+    --shadow-card: 0 8px 30px -12px hsl(0 0% 30% / 0.12);
+    --shadow-glow: 0 0 60px hsl(122 50% 70% / 0.4);
+
+    /* Motion */
+    --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Poppins', system-ui, sans-serif;
+    @apply tracking-tight;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply backdrop-blur-xl bg-white/60 border border-white/40;
+    box-shadow: var(--shadow-card);
+  }
+
+  .glass-soft {
+    @apply backdrop-blur-md bg-white/40 border border-white/30;
+  }
+
+  .section-padding {
+    @apply py-20 md:py-28 px-6 md:px-10;
+  }
+
+  .container-soft {
+    @apply max-w-6xl mx-auto;
+  }
+}
+
+@layer utilities {
+  .bg-hero-gradient { background: var(--gradient-hero); }
+  .bg-soft-gradient { background: var(--gradient-soft); }
+  .bg-primary-gradient { background: var(--gradient-primary); }
+  .shadow-soft { box-shadow: var(--shadow-soft); }
+  .shadow-card-soft { box-shadow: var(--shadow-card); }
+  .shadow-glow { box-shadow: var(--shadow-glow); }
+  .transition-smooth { transition: var(--transition-smooth); }
+
+  .perspective { perspective: 1200px; }
+  .preserve-3d { transform-style: preserve-3d; }
+  .glass-dark {
+    backdrop-filter: blur(20px);
+    background: hsl(0 0% 100% / 0.06);
+    border: 1px solid hsl(0 0% 100% / 0.12);
+  }
+  .text-balance { text-wrap: balance; }
+  .bg-grain {
+    background-image: radial-gradient(hsl(122 39% 49% / 0.08) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+  .animate-fade-up {
+    animation: fadeUp 0.8s ease-out both;
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
